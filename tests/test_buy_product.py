@@ -12,46 +12,33 @@ from utilites.logger import Logger
 
 @allure.description("Test buy product")
 def test_buy_product(driver):
-    options = webdriver.ChromeOptions()
-    options.add_argument("--guest")
-    options.add_experimental_option("detach", True)
-    driver = webdriver.Chrome(options=options)
-    base = Base(driver)
 
-    # try:
+    # try:    # раскоментировать для скриншота
+
+    # Примечание: создание драйвера и авторизация перенесены в conftest.py (фикстура).
+    # Это нужно, чтобы избежать конфликта при запуске в CI (GitHub Actions).
+    # При локальном запуске фикстура создаёт видимый Chrome, в CI — headless.
+
     print("Start test")
-
-    login = login_page(driver)
-    login.authorization()  # авторизация на главной странице
-
-
 
     mp = Main_page(driver)
     mp.go_to_catalog()  # выбор наименования товаров в каталоге
 
-
-
     psp = Product_selection_page(driver)
     psp.selection_product()  # выбор параметров искомого товара через фильтры
-
-
 
     lsp = Laptop_selection_page(driver)
     lsp.selection_laptop()  # выбор товара и проверка названия с ценой
 
 
-
     pp = Product_page(driver)
     pp.add_to_cart(lsp.price2, lsp.selected_item_name)  # добавление товара в корзину и проверка данных
-
-
 
     cp = Cart_page(driver)
     cp.place_an_order()  # переход к оформлению заказа
 
     op = Order_page(driver, lsp.selected_laptop_name, lsp.price2)
     op.fill_out_the_form()  # оформление заказа
-
 
     # except Exception as e:
     #     print(f"Тест упал: {e}")

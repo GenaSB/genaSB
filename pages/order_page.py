@@ -51,7 +51,7 @@ class Order_page(Base):
     def get_name_product(self):
         return WebDriverWait(self.driver, 10).until(EC.element_to_be_clickable((By.CSS_SELECTOR, self.name_product)))
     def get_price_product(self):
-        return WebDriverWait(self.driver, 10).until(EC.element_to_be_clickable((By.CSS_SELECTOR, self.price_product)))
+        return WebDriverWait(self.driver, 20).until(EC.element_to_be_clickable((By.CSS_SELECTOR, self.price_product)))
     def get_courier_button(self):
         return WebDriverWait(self.driver, 20).until(EC.element_to_be_clickable((By.XPATH, self.courier_button)))
     def get_payment_online_button(self):
