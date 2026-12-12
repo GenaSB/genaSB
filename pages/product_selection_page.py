@@ -65,7 +65,11 @@ class Product_selection_page(Base):
         self.get_checkbox_label().click()
         print("Click checkbox label")
     def click_ssd_capacity(self):
-        self.get_ssd_capacity().click()
+        element = self.get_ssd_capacity()
+        # Прокручиваем страницу так, чтобы элемент оказался в центре экрана
+        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
+        time.sleep(0.5)  # Небольшая пауза, чтобы прокрутка завершилась
+        element.click()
         print("Click ssd capacity")
     def click_checkbox_core(self):
         self.get_checkbox_core().click()
