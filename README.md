@@ -33,6 +33,15 @@
 
 🔗 **Исходный код:** [Python tests (pages)](https://github.com/GenaSB/genaSB/tree/master/pages)
 
+### ⚙️ CI/CD
+
+Проект настроен с использованием **GitHub Actions**. При каждом push в `main`:
+- Автоматически устанавливаются зависимости.
+- Запускаются тесты в headless-режиме Chrome.
+- Результаты (Allure) сохраняются как артефакты.
+
+[![Run Selenium Tests](https://github.com/GenaSB/genaSB/actions/workflows/tests.yml/badge.svg)](https://github.com/GenaSB/genaSB/actions/workflows/tests.yml)
+
 > 🚧 *В планах: написание автотестов для других интернет-магазинов и расширение покрытия.*
 
 ---
